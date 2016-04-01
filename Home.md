@@ -1,4 +1,0 @@
-#eGeodesy Technical Notes
-
-
-
