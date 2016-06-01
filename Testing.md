@@ -49,14 +49,15 @@
 * String markerDescription
 * String height
     
-6. Node
+### Node
 
 * Integer siteId
 * Integer setupId
 * EffectiveDates effectivePeriod 
-*     - is the effectivePeriod.from >= (site.dateInstalled and setup.effectivePeriod.from) and the effectivePeriod.to > site.dateInstalled and <= setup.effectivePeriod.to
-*     -      AND invalidated is true
-*     - and vice-versa
+
+     - is the effectivePeriod.from >= (site.dateInstalled and setup.effectivePeriod.from) and the effectivePeriod.to > site.dateInstalled and <= setup.effectivePeriod.to AND invalidated is true
+
+     - and vice-versa
 * Boolean invalidated
     
 ### Position
@@ -76,9 +77,11 @@
 * String name
 * EffectiveDates effectivePeriod
 * Boolean invalidated
-*     - is this false when all child Nodes.invalidated == false 
+
+     - is this false when all child Nodes.invalidated == false 
 * List<EquipmentInUse> equipmentInUse
-        - when (a new piece of equipement is added | a piece of equipment is changed) to create a new setup, is the equipment in the new setup the same as in the old but for the new or changed item
+
+     - when (a new piece of equipement is added | a piece of equipment is changed) to create a new setup, is the equipment in the new setup the same as in the old but for the new or changed item
     
 ### Site
 
@@ -95,23 +98,40 @@
 # Other Tests
 
 ## Sitelog validated
+
     - invalid schema - fail
+
     - invalid codelists - fail
+
     - dates not overlapping - fail
+
     - ...
+
     - else succeed
     
 ## Sitelog upload
+
 - new site 
+
     - are all items created that are expected (see below) and don't belong to anything else (eg. EquipmentInUse, Nodes which have a many:one relationship with Setup and Site)
-        - items created are: ..
+        -- items created are: ..
+
 - same site, new configuration (new equipment)
-    - expect these to stay the same - ...
-    - expcet these to change - ...
-    - expect these to be new - ..
+
+    -- expect these to stay the same - ...
+
+    -- expcet these to change - ...
+
+    -- expect these to be new - ..
+
 - same site, new configuration (modified equipment)
-    - expect these to stay the same - ...
-    - expcet these to change - ...
-    - expect these to be new - ..
+
+    -- expect these to stay the same - ...
+
+    -- expcet these to change - ...
+
+    -- expect these to be new - ..
+
 - same site, same configuration 
-    - expect nothing to change
+
+    -- expect nothing to change
