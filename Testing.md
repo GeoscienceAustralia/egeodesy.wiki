@@ -11,7 +11,7 @@
 
 ## Objects and tests:
 
-1. CorsSite - 
+### CorsSite - 
 
 * String fourCharacterId
 * String domesNumber
@@ -20,7 +20,7 @@
 * String bedrockType
 * String bedrockCondition
 
-2. Equipment (Clock, GnssAntenna, GnssReceiver, HumiditySensor)
+### Equipment (Clock, GnssAntenna, GnssReceiver, HumiditySensor)
 
 * String type
 * String equipmentType
@@ -28,13 +28,13 @@
 * String serialNumber
 * String aspiration (HumiditySensor)
     
-3. EquipmentConfiguration
+### EquipmentConfiguration
 
 * Integer equipmentId
 * Date configurationTime
 *     - is it bound by the owning Setup.effectivePeriod
     
-4. EquipmentInUse
+### EquipmentInUse
 
 * Integer equipmentId
 * Integer configurationId
@@ -42,7 +42,7 @@
 *     - test that becomes effective
 *     - test bounds EquipmentConfiguration.configurationTime
     
-5. Monument
+### Monument
 
 * String description
 * String foundation
@@ -54,13 +54,12 @@
 * Integer siteId
 * Integer setupId
 * EffectiveDates effectivePeriod 
-*     - is the effectivePeriod.from >= (site.dateInstalled and setup.effectivePeriod.from)
-*           and the effectivePeriod.to > site.dateInstalled and <= setup.effectivePeriod.to
-*           AND invalidated is true
-*         - and vice-versa
-*     Boolean invalidated
+*     - is the effectivePeriod.from >= (site.dateInstalled and setup.effectivePeriod.from) and the effectivePeriod.to > site.dateInstalled and <= setup.effectivePeriod.to
+*     -      AND invalidated is true
+*     - and vice-versa
+* Boolean invalidated
     
-7. Position
+### Position
 
 * String fourCharacterId
 * Integer nodeId
@@ -71,7 +70,7 @@
 * Date asAt
 * Integer positionSourceId
     
-8. Setup
+### Setup
 
 * Integer siteId
 * String name
@@ -81,29 +80,28 @@
 * List<EquipmentInUse> equipmentInUse
         - when (a new piece of equipement is added | a piece of equipment is changed) to create a new setup, is the equipment in the new setup the same as in the old but for the new or changed item
     
-9. Site
+### Site
 
 * String name
 * String description
 * Date dateInstalled
     
-10. WeeklySolution
+### WeeklySolution
 
 * Date asAt
 * Date epoch
 * String sinexFile
 
-Other Tests
-===========
+# Other Tests
 
-1. Sitelog validated
+## Sitelog validated
     - invalid schema - fail
     - invalid codelists - fail
     - dates not overlapping - fail
     - ...
     - else succeed
     
-2. Sitelog upload
+## Sitelog upload
 - new site 
     - are all items created that are expected (see below) and don't belong to anything else (eg. EquipmentInUse, Nodes which have a many:one relationship with Setup and Site)
         - items created are: ..
