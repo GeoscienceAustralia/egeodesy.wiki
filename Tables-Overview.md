@@ -4,7 +4,7 @@ clock_configuration            |  |
 cors_site                      |  | monument, site
 databasechangelog              | liquibase change log - tracks database version and history | n/a
 databasechangeloglock          | liquibase change lock - used a build time  | n/a
-domain_event                   |  | audit trail of application events | site_updated, site_log_received, invalid_site_log_received, weekly_solution_available
+domain_event                   | audit trail of application events | site_updated, site_log_received, invalid_site_log_received, weekly_solution_available
 equipment                      |  | 
 equipment_in_use               |  | 
 gnss_antenna_configuration     |  | 
