@@ -1,27 +1,33 @@
-table_name | description | foreign keys to
+
+### Overview
+There are 2 types of tables
+sitelog_xyz table contain information directly extracted from the original sitelog xml
+xyz tables contain information derived from the sitelogs, and point in time data about sites
+
+table_name | description | references
 -----------|-------------|----------------
 clock_configuration            |  | 
-cors_site                      |  | monument, site
-databasechangelog              | liquibase change log - tracks database version and history | n/a
-databasechangeloglock          | liquibase change lock - used a build time  | n/a
-domain_event                   | audit trail of application events | site_updated, site_log_received, invalid_site_log_received, weekly_solution_available
-equipment                      |  | 
-equipment_in_use               |  | 
-gnss_antenna_configuration     |  | 
-gnss_receiver_configuration    |  | 
-humidity_sensor                |  | 
-humidity_sensor_configuration  |  | 
-invalid_site_log_received      |  | 
-monument                       |  | 
-node                           |  | 
+cors_site                      |  | monument<br> site
+databasechangelog              | liquibase change log - tracks database version and history |  
+databasechangeloglock          | liquibase change lock - used a build time  |  
+domain_event                   | audit trail of application events | 
+equipment                      | All equipment is registered in this table | 
+equipment_in_use               | equipment, associated with a setup, includes dates in use | setup
+gnss_antenna_configuration     | Antenna details | none
+gnss_receiver_configuration    | Receiver details | none
+humidity_sensor                |  | equipment
+humidity_sensor_configuration  |  | none
+invalid_site_log_received      | includes full text of the invalid sitelog| domain_event
+monument                       | details what the receiver is mounted on | 
+node                           | A node is a position, at a point in time, associated with a single setup<br>TODO - link to Brooks annotated picture | 
 position                       |  | 
-responsible_party              |  | 
-setup                          |  | 
-site                           |  | 
-site_log_received              |  | 
-site_updated                   |  | 
-sitelog_collocationinformation |  | 
-sitelog_frequencystandard      |  | 
+responsible_party              | TODO - a col called iso_19115?, refactor to a meaningful name | 
+setup                          | A setup is a marker to what equipment was in use at a site at a particular point in time| 
+site                           | Basic details about a site  | 
+site_log_received              | _not sure what this does? only has four_char_id and id cols_ | domian_event
+site_updated                   | _not sure what this does? only has four_char_id and id cols_ | domian_event
+sitelog_collocationinformation | Data extracted directly from the original sitelog | sitelog_site
+sitelog_frequencystandard      |  | sitelog_site
 sitelog_gnssantenna            |  | 
 sitelog_gnssgreceiver          |  | 
 sitelog_humiditysensor         |  | 
