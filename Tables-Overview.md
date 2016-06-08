@@ -24,23 +24,22 @@ position                       |  |
 responsible_party              | TODO - a col called iso_19115?, refactor to a meaningful name | 
 setup                          | A setup is a marker to what equipment was in use at a site at a particular point in time| 
 site                           | Basic details about a site  | 
-site_log_received              | _not sure what this does? only has four_char_id and id cols_ | domian_event
-site_updated                   | _not sure what this does? only has four_char_id and id cols_ | domian_event
+site_log_received              | _not sure what this does? only has four_char_id and id cols_ | domain_event
+site_updated                   | _not sure what this does? only has four_char_id and id cols_ | domain_event
 sitelog_collocationinformation | Data extracted directly from the original sitelog | sitelog_site
-sitelog_frequencystandard      |  | sitelog_site
-sitelog_gnssantenna            |  | 
-sitelog_gnssgreceiver          |  | 
-sitelog_humiditysensor         |  | 
-sitelog_localepisodicevent     |  | 
-sitelog_mutlipathsource        |  | 
-sitelog_otherinstrumentation   |  | 
-sitelog_pressuresensor         |  | 
-sitelog_radiointerference      |  | 
-sitelog_signalobstraction      |  | 
-sitelog_site                   |  | 
-sitelog_surveyedlocaltie       |  | 
-sitelog_temperaturesensor      |  | 
-sitelog_watervaporsensor       |  | 
-weekly_solution                |  | 
-weekly_solution_available      |  | 
-spatial_ref_sys                |  | 
+sitelog_frequencystandard      | Data extracted directly from the original sitelog | sitelog_site
+sitelog_gnssantenna            | Data extracted directly from the original sitelog | sitelog_site
+sitelog_gnssgreceiver          | Data extracted directly from the original sitelog | sitelog_site
+sitelog_humiditysensor         | Data extracted directly from the original sitelog | sitelog_site
+sitelog_localepisodicevent     | Data extracted directly from the original sitelog | sitelog_site
+sitelog_mutlipathsource        | Data extracted directly from the original sitelog | sitelog_site
+sitelog_otherinstrumentation   | Data extracted directly from the original sitelog | sitelog_site
+sitelog_pressuresensor         | Data extracted directly from the original sitelog | sitelog_site
+sitelog_radiointerference      | Data extracted directly from the original sitelog | sitelog_site
+sitelog_signalobstraction      | Data extracted directly from the original sitelog | sitelog_site
+sitelog_site                   | Data extracted directly from the original sitelog | 
+sitelog_surveyedlocaltie       | Data extracted directly from the original sitelog | sitelog_site
+sitelog_temperaturesensor      |Data extracted directly from the original sitelog  | sitelog_site
+sitelog_watervaporsensor       |Data extracted directly from the original sitelog  | sitelog_site
+weekly_solution                | ? |  
+weekly_solution_available      | ? | domain_event
