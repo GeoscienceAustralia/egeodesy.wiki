@@ -61,6 +61,16 @@ And they are all the same as far as Liquibase is concerned - they make changes t
 
 ###Doing it...
 
+The first time the databases need to be setup.  This can be achieved by running:
+
+    src/test/bash/createPostgresDB.sh
+
+As per the header of the script run it with:
+
+    sudo -u postgres src/test/bash/createPostgresDB.sh
+
+Except on Macs that don't need `sudo`.
+
 At this point, we want to capture the differences between the current baseline and the new hibernate generated environment. The new hibernate generated environment *should be based on the current baseline*, plus any changes that Hibernate created, PLUS any hand crafted db structure changes, like foreign keys, triggers etc.
 
 When work on a feature is complete get geodesydb into a state where it as all the changes you need to capture, and none that you don't. ie, run a test against your geodesydb database t 
