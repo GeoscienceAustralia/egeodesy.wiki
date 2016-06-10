@@ -61,6 +61,7 @@ And they are all the same as far as Liquibase is concerned - they make changes t
 
 ###Doing it...
 
+#### First Time
 The first time the databases need to be setup.  This can be achieved by running:
 
     src/test/bash/createPostgresDB.sh
@@ -70,6 +71,8 @@ As per the header of the script run it with:
     sudo -u postgres src/test/bash/createPostgresDB.sh
 
 Except on Macs that don't need `sudo`.
+
+#### Every time
 
 At this point, we want to capture the differences between the current baseline and the new hibernate generated environment. The new hibernate generated environment *should be based on the current baseline*, plus any changes that Hibernate created, PLUS any hand crafted db structure changes, like foreign keys, triggers etc.
 
