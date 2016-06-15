@@ -6,8 +6,8 @@ xyz tables contain information derived from the sitelogs, and point in time data
 
 table_name | description | references
 -----------|-------------|----------------
-clock_configuration            |  | 
-cors_site                      |  | monument<br> site
+clock_configuration            | Frequency Standard | 
+cors_site                      | A GNSS CORS site | monument<br> site
 databasechangelog              | liquibase change log - tracks database version and history |  
 databasechangeloglock          | liquibase change lock - used a build time  |  
 domain_event                   | audit trail of application events | 
