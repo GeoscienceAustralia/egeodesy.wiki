@@ -1,4 +1,5 @@
 * Documents - http://docs.sonarqube.org/
+* Run out with - `mvn clean test sonar:sonar`
 
 # Maven Setup
 
