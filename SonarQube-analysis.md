@@ -38,9 +38,9 @@ And this to fix it at a version:
         <pluginManagement>
             <plugins>
                 <plugin>
-                    <groupId>org.sonarsource.scanner.maven</groupId>
+                    <groupId>org.codehaus.mojo</groupId>
                     <artifactId>sonar-maven-plugin</artifactId>
-                    <version>3.0.1</version>
+                    <version>2.7.1</version>
                 </plugin>
             </plugins>
         </pluginManagement>
@@ -58,10 +58,74 @@ Communication is over SSL (HTTPS) so a certificate needs to be setup on the deve
     # Enter password - eg. changeit
 ~~~~
  1.    Now the truststore needs to be used in the maven call.  Add this to your `~/.bash_profile`
-
 ~~~~
     MAVEN_OPTS=-Dmaven.wagon.http.ssl.insecure=true \
     -Dmaven.wagon.http.ssl.allowall=true \
     -Djavax.net.ssl.trustStore=/home/users/_user_/.trust.jks \
     -Djavax.net.ssl.trustStorePassword=changeit"
 ~~~~
+
+## Java Code Coverage
+Using the JaCoCo plugin
+* Full list of goals with `mvn help:describe -Dplugin=org.jacoco:jacoco-maven-plugin -Ddetail`
+* The maven plugin is as follows - this is being refined so be sure to check out an existing project:
+~~~~~
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.7.8-SNAPSHOT</version>
+                <executions>
+                    <execution>
+                        <id>default-prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>default-prepare-agent-integration</id>
+                        <goals>
+                            <goal>prepare-agent-integration</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>default-report</id>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>default-report-integration</id>
+                        <goals>
+                            <goal>report-integration</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>default-check</id>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <!--  implementation is needed only for Maven 2  -->
+                                <rule implementation="org.jacoco.maven.RuleConfiguration">
+                                    <element>BUNDLE</element>
+                                    <limits>
+                                        <!--  implementation is needed only for Maven 2  -->
+                                        <limit implementation="org.jacoco.report.check.Limit">
+                                            <counter>COMPLEXITY</counter>
+                                            <value>COVEREDRATIO</value>
+                                            <minimum>0.60</minimum>
+                                        </limit>
+                                    </limits>
+                                </rule>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+~~~~
+
+# References
+* http://www.mojohaus.org/sonar-maven-plugin/
+* http://www.eclemma.org/jacoco/trunk/doc/maven.html
+
