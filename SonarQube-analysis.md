@@ -4,7 +4,9 @@
 
 http://docs.sonarqube.org/display/SCAN/Analyzing+with+SonarQube+Scanner+for+Maven
 
-Add this to the `pom.xml` (the doco said to your `~/.m2/settings.xml`):
+Add this to the `pom.xml`.  Some notes:
+* Note the use of a login token.  Individual users generate these tokens and currently one of mine is being used.  After I leave (and lose my Sonar account) a new one will need to be generated
+* `jacoco-maven-plugin` is a separate plugin used for code coverage.  The report it generates is defined as a property.  Further customisation of this plugin may be required (see below).
 
 ~~~~
        <profile>
@@ -14,28 +16,25 @@ Add this to the `pom.xml` (the doco said to your `~/.m2/settings.xml`):
             </activation>
             <properties>
                 <sonar.host.url>https://sonar.gadevs.ga/</sonar.host.url>
-                <sonar.projectKey>ga.hellfish:hydroid</sonar.projectKey>
+                <sonar.projectKey>geodesy</sonar.projectKey>
                 <sonar.projectName>${project.artifactId}</sonar.projectName>
                 <sonar.projectVersion>${project.version}</sonar.projectVersion>
                 <sonar.language>java</sonar.language>
                 <sonar.sources>src/main</sonar.sources>
-                <sonar.test>src/test</sonar.test>
+                <sonar.test>target/test-classes</sonar.test>
                 <sonar.scm.provider>git</sonar.scm.provider>
                 <sonar.exclusions></sonar.exclusions>
-                <sonar.language>java</sonar.language>
-                <sonar.login>__USER__</sonar.login>
-                <sonar.password>__PW__</sonar.password>
+                <sonar.login>__LOGIN_TOKEN_FROM_ANY_VALID_USER__</sonar.login>
                 <sonar.dynamicAnalysis>reuseReports</sonar.dynamicAnalysis>
-                <!--<sonar.java.coveragePlugin>jacoco</sonar.java.coveragePlugin>-->
-                <!--<sonar.jacoco.reportPath>${basedir}/target/coverage-reports/jacoco-unit.exec</sonar.jacoco.reportPath>-->
+                <sonar.java.coveragePlugin>jacoco</sonar.java.coveragePlugin>
+                <sonar.jacoco.reportPath>${basedir}/target/coverage-reports/jacoco-unit.exec</sonar.jacoco.reportPath>
             </properties>
         </profile>
 ~~~~
 
-And this to fix it at a version:
+And the plugin:
 
 ~~~~
-        <pluginManagement>
             <plugins>
                 <plugin>
                     <groupId>org.codehaus.mojo</groupId>
@@ -43,7 +42,6 @@ And this to fix it at a version:
                     <version>2.7.1</version>
                 </plugin>
             </plugins>
-        </pluginManagement>
 ~~~~
 
 Communication is over SSL (HTTPS) so a certificate needs to be setup on the development machines:
@@ -125,7 +123,9 @@ Using the JaCoCo plugin
             </plugin>
 ~~~~
 
+We will need to customise the rules.  See http://docs.sonarqube.org/display/SONAR/Analysis+Parameters.
+
 # References
 * http://www.mojohaus.org/sonar-maven-plugin/
 * http://www.eclemma.org/jacoco/trunk/doc/maven.html
-
+* http://docs.sonarqube.org/display/SONAR/Analysis+Parameters 
