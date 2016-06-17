@@ -47,7 +47,7 @@ And the plugin:
 ## Java Code Coverage
 Using the JaCoCo plugin
 * Full list of goals with `mvn help:describe -Dplugin=org.jacoco:jacoco-maven-plugin -Ddetail`
-* The maven plugin is as follows - this is being refined so be sure to check out an existing project:
+* The maven plugin definition is as follows - this is being refined so be sure to check out an existing project:
 ~~~~~
             <plugin>
                 <groupId>org.jacoco</groupId>
