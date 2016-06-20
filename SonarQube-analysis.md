@@ -128,7 +128,7 @@ Communication is over SSL (HTTPS) so a certificate needs to be setup on the deve
     -Djavax.net.ssl.trustStorePassword=changeit"
 ~~~~
 
-# References
+## References
 * http://www.mojohaus.org/sonar-maven-plugin/
 * http://www.eclemma.org/jacoco/trunk/doc/maven.html
 * http://docs.sonarqube.org/display/SONAR/Analysis+Parameters 
