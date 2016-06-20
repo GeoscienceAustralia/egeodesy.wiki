@@ -132,3 +132,16 @@ Communication is over SSL (HTTPS) so a certificate needs to be setup on the deve
 * http://www.mojohaus.org/sonar-maven-plugin/
 * http://www.eclemma.org/jacoco/trunk/doc/maven.html
 * http://docs.sonarqube.org/display/SONAR/Analysis+Parameters 
+
+# Configuration
+
+## Adding Rules
+1. A large number of rules are defined and it is unlikely we would add any more.  See `Rules` tab up the very top.
+2. However, the rule may not be in the current Quality Profile.  You can see the active Quality Profile by selecting a project and on the right hand side the Quality Profile is displayed.  Clicking on this will show how many active rules there are
+3. If the rule you desire is not in the Quality Profile then find it under the Rules Tab (you can narrow the search on the left hand side, however I can't find a way to show rules that AREN'T in the profile).
+33. Select the Rule and down the bottom it will list the Quality Profiles it is in.  If it isn't in the one we are using (*Sonar Default*) then click `Activate` and add to it.
+
+## Isolating Issues 
+1. Choose a project, go to the Issues page using the Issues tab up the top
+2. Narrow focus using selection boxes down the side along with selecting a specific item.  For example `Rule > Public types, methods and fields (API) should be documented`
+
