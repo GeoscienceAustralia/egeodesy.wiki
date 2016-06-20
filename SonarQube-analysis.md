@@ -145,3 +145,11 @@ Communication is over SSL (HTTPS) so a certificate needs to be setup on the deve
 1. Choose a project, go to the Issues page using the Issues tab up the top
 2. Narrow focus using selection boxes down the side along with selecting a specific item.  For example `Rule > Public types, methods and fields (API) should be documented`
 
+# Clients
+
+This is a good way to run analysis before pushing to the server to be merged with Master.
+
+* Intellij, Eclipse and Visual Studio - http://www.sonarlint.org/intellij/
+* Install the plugin
+* Generate your own token through your https://sonar.gadevs.ga/ login
+* You can run Sonar analysis on the current file or all files you have open
