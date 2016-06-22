@@ -6,6 +6,8 @@ This document describes the process used at GA for capturing database structure 
 
 ##Capturing a baseline
 
+_**If your baseline is already set up, go directly to the next section**_
+
 *This is only done once at the begining, or if we need to reset the baseline at some point*
 
 Run a test, any test, against the external-db profile to populate the geodesydb postgres database with the current hibernate-state - *note that this will not capture any non-hibernate changes made to the database*
@@ -39,8 +41,7 @@ Add it's definition to the main changelog -  edit ```geodesy-database-changelog.
                    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
                    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.3.xsd">
-    <include file="db/geodesy-db-schema-baseline.xml" />
-    <include file="db/geodesy-add-test-table.xml" />
+    <include file="db/geodesy-db-schema-baseline.xml" /> <!--your new baseline xml goes here -->
 </databaseChangeLog>
 ```
 
@@ -50,6 +51,7 @@ Add it's definition to the main changelog -  edit ```geodesy-database-changelog.
 
 
 ## Now move on to do some development
+( Most people start here )
 
 There are 3 Scenarios here
 
