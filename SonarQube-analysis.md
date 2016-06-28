@@ -32,6 +32,7 @@ http://docs.sonarqube.org/display/SCAN/Analyzing+with+SonarQube+Scanner+for+Mave
 Special parts of the `pom.xml` include:
 * There are `sonar` and `jacoco` (java code coverage) properties
 * One of these is a login token (`sonar.login`).  Individual users generate these tokens through Sonar.  They can be easily revoked.  Developers should define their own and add to `MAVEN_OPTS` environment variable as `SONAR_LOGIN`.  Bamboo builds uses its own.
+* `sonar-maven-plugin` is the plugin for connecting to and interacting with the SonarQube server
 * `jacoco-maven-plugin` is a separate plugin used for *code coverage*.  See the `jacoco` or `sonar.jacoco` properties.
  * A full list of goals with `mvn help:describe -Dplugin=org.jacoco:jacoco-maven-plugin -Ddetail`
  * It works in tandem with the `maven-surefire-plugin` and the `maven-failsafe-plugin` via the `${surefireArgLine}` and `${failsafeArgLine}` `argline`s respectively
