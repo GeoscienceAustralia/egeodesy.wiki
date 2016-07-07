@@ -37,4 +37,4 @@ These are run under the `sonar` profile.
    
 And will send static analysis and coverage data to Sonar.  See https://github.com/GeoscienceAustralia/eGeodesy/wiki/SonarQube-analysis. 
 
-[SonarQube-analysis](../SonarQube-analysis)
+[SonarQube-analysis](/GeoscienceAustralia/eGeodesy/wiki/SonarQube-analysis)
