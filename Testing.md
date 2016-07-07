@@ -35,6 +35,4 @@ These are run under the `sonar` profile.
 
     mvn clean verify -Psonar
    
-And will send static analysis and coverage data to Sonar.  See https://github.com/GeoscienceAustralia/eGeodesy/wiki/SonarQube-analysis. 
-
-[SonarQube-analysis](/GeoscienceAustralia/eGeodesy/wiki/SonarQube-analysis)
+And will send static analysis and coverage data to Sonar.  See [SonarQube-analysis](/GeoscienceAustralia/eGeodesy/wiki/SonarQube-analysis).
