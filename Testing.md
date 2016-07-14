@@ -27,7 +27,7 @@ These are run under the `integration-test` profile.
 
 To runs specific tests use the it.test argument:
 
-    mvn test -Dit.test=SomeTest
+    mvn verify -Dit.test=SomeTest
 
 # Functional (no Sonar analysis)
 
@@ -37,7 +37,7 @@ These are run under the `system-test` profile.
 
 To runs specific tests use the it.test argument:
 
-    mvn test -Dit.test=SomeTest
+    mvn verify -Dit.test=SomeTest
 
 # Sonar Analysis
 
