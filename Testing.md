@@ -15,17 +15,29 @@ These are run during the build process so can be achieved by invoking any Maven 
     mvn install
     mvn package
 
+To runs specific tests use the test argument:
+
+    mvn test -Dtest=SomeTest
+
 # Integration (no Sonar analysis)
 
 These are run under the `integration-test` profile.
 
     mvn clean verify -Pintegration-test
 
+To runs specific tests use the it.test argument:
+
+    mvn test -Dit.test=SomeTest
+
 # Functional (no Sonar analysis)
 
 These are run under the `system-test` profile.
 
     mvn clean verify -Psystem-test
+
+To runs specific tests use the it.test argument:
+
+    mvn test -Dit.test=SomeTest
 
 # Sonar Analysis
 
