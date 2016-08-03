@@ -1,7 +1,7 @@
 The client is written using:
 * AngularJS 2
 * Typescript
-** With typings to create typescript wrappers for Javascript
+  * With typings to create typescript wrappers for Javascript
 
 # Typings
 
