@@ -29,3 +29,48 @@ We had to modify `service_worker_api`.  Here are some details to using [Typings]
 I first attempted to use https://github.com/s-a/iron-node and it seemed promising but seemed to hang.  It allows an interactive debugger session just like the Chrome or Firefox development tools.
 
 * See [[my attempt at using iron-node]].  
+
+## console.log
+
+This works and prints to `stdout` - ie. the terminal when running a `npm run build.prod`
+
+## gulp-debug
+
+The `console.log` doesn't work for gulp functions that return streams, such as `gulp.src()`:
+
+    return gulp.src([
+        join(APP_SRC, '**/*.ts'),
+        '!' + join(APP_SRC, '**/*.spec.ts'),
+        '!' + join(APP_SRC, '**/*.e2e-spec.ts')
+      ])
+      .pipe(gulp.dest(TMP_DIR));
+
+Here you can use `gulp-debug` allowing you to change this to:
+
+    return gulp.src([
+        join(APP_SRC, '**/*.ts'),
+        '!' + join(APP_SRC, '**/*.spec.ts'),
+        '!' + join(APP_SRC, '**/*.e2e-spec.ts')
+      ])
+      .pipe(debug())
+      .pipe(gulp.dest(TMP_DIR));
+
+## Installing gulp-debug
+
+1. Install the node-module:
+
+    npm install --save-dev gulp-debug
+
+2. Install the typing so it can be used from typescript:
+
+    typings install dt~gulp-debug --global --save
+
+3. Run the installer:
+
+    npm install
+
+4. Add the import to `.ts` files:
+
+    import * as debug from 'gulp-debug';
+
+5. add the `pipe(debug())` as shown above.
