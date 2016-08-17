@@ -28,4 +28,4 @@ We had to modify `service_worker_api`.  Here are some details to using [Typings]
 
 I first attempted to use https://github.com/s-a/iron-node and it seemed promising but seemed to hang.  It allows an interactive debugger session just like the Chrome or Firefox development tools.
 
-* See [my attempt at using iron-node].
+* See [[my attempt at using iron-node]].  
