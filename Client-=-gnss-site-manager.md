@@ -74,3 +74,29 @@ Here you can use `gulp-debug` allowing you to change this to:
     import * as debug from 'gulp-debug';
 
 5. add the `pipe(debug())` as shown above.
+
+## Selective debugging
+
+Using a switch `--debug`, passed to `gulp` from `npm`.  It needs to be passed-through, so the command will be:
+
+    npm run build.dev -- --debug
+
+### Arguments parser
+
+We use `yargs`.  Install (first time and is now saved in gnss-site-manager):
+
+    npm install --save-dev yargs
+
+    typings install dt~yargs --global --save
+
+### `.ts` files
+
+Add this to the .ts files:
+
+    import { argv } from 'yargs';
+    
+    ...
+    
+      let debug: boolean = argv.debug;
+
+This has to be done in each .ts file individually (even the `tools/tasks/project` we define that are imported into the `gulpfile.ts/js`.
