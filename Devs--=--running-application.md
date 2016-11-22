@@ -67,6 +67,24 @@ sudo mv web.xml ../conf
 - `cd geodesy-domain-model`
 - `mvn verify -Dsystem-test -Dskip.createDb=true`  # this `-D` only needed currently due to a bug
 
+# Install Node
+- node and its `npm` need to be installed.  The simplest way when running under `nixos` or with `nix` installed is to start a shell (see the `shell.nix` file) with:
+
+```
+nix-shell
+```
+
+# Initialise app
+```
+npm install
+```
+
+or
+
+```
+npm update
+```
+
 # Run web app (with Local)
 - Working with the `gnss-sitelog-manager` project
 - Populate your tools/env/local.ts with
