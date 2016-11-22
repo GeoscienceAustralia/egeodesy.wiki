@@ -1,0 +1,98 @@
+# To setup local database
+- **A local db is not necessary.  See `Run web app (with Dev db)` below**
+
+- clone geodesy-domain-model, geodesy-web-services
+- cd geodesy-domain-model
+- mvn install -DskipTests
+- cd geodesy-web-services
+- Fix src/main/webapp/META-INF/context.xml/context.xml - something like (change the pw):
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<Context>
+  <Resource
+  auth="Container"
+  type="javax.sql.DataSource"
+  driverClassName="org.postgresql.Driver"
+  factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+  url="jdbc:postgresql://localhost:5433/geodesydb"
+  description="Distribution Datasource"
+  username="geodesy"
+  password="secretpw"
+  name="jdbc/GeodesyDB"
+  maxActive="40"
+  maxWait="10000"/>
+</Context>
+```
+
+- mvn install
+
+## Setup Tomcat
+
+- Install Tomcat manually OR
+- If using Geodesy-Nix, the configuration has tomcat.service commented out.  Fix that and run `nixos-rebuild switch`
+- - It installs to `/var/tomcat`
+
+## Install `geodesy-web-services` webapp
+- Copy `target/geodes-web-services.war` to tomcat webapps
+
+## Setup local geoserver
+- These instructions extracted from - https://raw.githubusercontent.com/GeoscienceAustralia/geodesy-web-services-aws/master/packer/geoserver_2.9.1/conf/bootstrap.sh
+
+```
+cd /var/tomcat/webapps
+nix-env -iA nixos.awscli
+aws --no-sign-request s3 cp s3://geodesy-web-services/geoserver/geoserver-2.9.1-war.zip .
+aws --no-sign-request s3 cp s3://geodesy-web-services/geoserver/geoserver-2.9.1-app-schema-plugin.zip .
+sudo unzip geoserver-2.9.1-war.zip geoserver.war -d .
+# If tomcat has started, the war will be exploded.  If not run this first ...
+sudo unzip geoserver.war -d geoserver
+# Continue ...
+sudo unzip -o geoserver-2.9.1-app-schema-plugin.zip *.jar -d geoserver/WEB-INF/lib
+aws --no-sign-request s3 cp s3://geodesy-web-services/geoserver/web.xml .
+# Before the following you may need to rename or remove any existing web.xml file
+sudo mv web.xml ../conf
+```
+
+## Setup local dev database:
+- cd domain-model
+- mvn docker:build
+- mvn docker:stop
+- mvn docker:run
+- (one line) mvn docker:build && mvn docker:stop && mvn docker:run
+- - Docker in this project runs a `postgresql` db on port `:5433`
+
+## Populate db
+- (Re-)Start tomcat so the geodesy-web-services starts correctly (JDBC connection can now be established)
+- `cd geodesy-domain-model`
+- `mvn verify -Dsystem-test -Dskip.createDb=true`  # this `-D` only needed currently due to a bug
+
+# Run web app (with Local)
+- Working with the `gnss-sitelog-manager` project
+- Populate your tools/env/local.ts with
+
+```
+import {EnvConfig} from './env-config.interface';
+const LocalConfig: EnvConfig = {
+  ENV: 'LOCAL',
+  WEB_SERVICE_URL: 'http://localhost:8080/geodesy-web-services',
+  WFS_GEOSERVER_URL: 'http://localhost:8080/geoserver/wfs',
+};
+export = LocalConfig;
+```
+
+npm run serve.local
+
+# Run web app (with Dev db)
+- to avoid most of the above work, a database and geoserver are setup in AWS.  The database will go down at any time though and hence my preference for running a local db.
+- simply:
+
+```
+npm start
+```
+
+Which effectively does:
+
+```npm run serve.dev```
+
+(see `package.json` for the steps behind the purposes of `serve.dev` etc).
