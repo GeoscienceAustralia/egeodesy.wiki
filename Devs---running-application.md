@@ -1,5 +1,5 @@
 # To setup local database
-- **A local db is not necessary.  See `Run web app (with Dev db)` below**
+- **A local db is not necessary.  See `Run web app (with Dev db)` below** for a quick way to get results.
 
 - clone geodesy-domain-model, geodesy-web-services
 - cd geodesy-domain-model
