@@ -53,6 +53,7 @@ aws --no-sign-request s3 cp s3://geodesy-web-services/geoserver/web.xml .
 # Before the following you may need to rename or remove any existing web.xml file
 sudo mv web.xml ../conf
 ```
+- Lastly copy the `geodesy-web-services/META-INF/context.xml` into `geoserver/META-INF`.
 
 ## Setup local dev database:
 - cd domain-model
