@@ -37,6 +37,8 @@
 - Copy `target/geodes-web-services.war` to tomcat webapps
 
 ## Setup local geoserver
+**I HAVEN'T GOT THIS VERSION TO WORK YET (from https://github.com/GeoscienceAustralia/geodesy-web-services-aws).  Instead find the `geoserver.zip` attached to the `geodesy-devs` slack channel and unzip in `tomcat/webapps`.**
+
 - These instructions extracted from - https://raw.githubusercontent.com/GeoscienceAustralia/geodesy-web-services-aws/master/packer/geoserver_2.9.1/conf/bootstrap.sh
 
 ```
