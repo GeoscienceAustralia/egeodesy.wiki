@@ -1,3 +1,22 @@
+# TLDR; Next time after all the below 
+* You've followed the below and setup your tomcat instance.  Now you just want to start it all
+```
+cd geodesy-domain-model
+mvn docker:run
+psql -p 5433 -h localhost -U geodesy geodesydb  # After a minute - verify postgresql has started
+mvn -Pliquibase liquibase:update
+# ----
+# In another terminal
+cd /var/tomcat
+sudo bin/startup.sh
+less logs/catalina.out  # Verify it starts up correctly - geodesy-web-services and geoserver
+# ----
+# Back in original terminal
+mvn verify -Psystem-test -Dskip.createDb=true  # to populate db
+# Hit http://localhost:8080/geodesy-web-services/siteLogs and verify output
+```
+
+
 # To setup local database
 - **A local db is not necessary.  See `Run web app (with Dev db)` below** for a quick way to get results.
 
