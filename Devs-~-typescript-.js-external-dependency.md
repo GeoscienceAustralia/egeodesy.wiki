@@ -23,7 +23,6 @@ Do this once in a service.
 ```
 # No specific imports 
 
-```
 declare let Jsonix: any;  # So we can work with as typescript
 ```
 
@@ -32,7 +31,6 @@ declare let Jsonix: any;  # So we can work with as typescript
 
 ```
 let context: any = new Jsonix.Context(jsonIxMappings, jsonIxOptions);
-
 ```
 
 # Fix for testing
