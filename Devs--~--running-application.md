@@ -4,7 +4,7 @@
 cd geodesy-domain-model
 mvn docker:run
 psql -p 5433 -h localhost -U geodesy geodesydb  # After a minute - verify postgresql has started
-mvn -Pliquibase liquibase:update
+# mvn -Pliquibase liquibase:update - not necessary - tomcat will perform this
 # ----
 # In another terminal
 cd /var/tomcat
