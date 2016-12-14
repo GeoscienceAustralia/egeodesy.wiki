@@ -1,4 +1,6 @@
-# Update (now have docker-compose)
+# Update 
+
+Now that we have the docker-compose build and deploy feature
 
 Docker-compose approach introduced in https://github.com/GeoscienceAustralia/Geodesy-Web-Services/pull/356.
 
