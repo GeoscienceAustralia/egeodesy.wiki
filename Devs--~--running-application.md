@@ -1,3 +1,17 @@
+# Update (now have docker-compose)
+
+Docker-compose approach introduced in https://github.com/GeoscienceAustralia/Geodesy-Web-Services/pull/356.
+
+```
+cd geodesy-web-services
+mvn package
+docker-compose up  #to start the database and web server
+ctrl-c             # to shutdown
+docker-compose rm  # to delete the database and web server containers
+```
+
+What follows is the old manual method.
+----
 # TLDR; Next time after all the below 
 * You've followed the below and setup your tomcat instance.  Now you just want to start it all
 ```
