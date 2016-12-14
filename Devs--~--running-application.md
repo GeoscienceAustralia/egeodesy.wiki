@@ -10,6 +10,7 @@ mvn package
 docker-compose up  #to start the database and web server
 ctrl-c             # to shutdown
 docker-compose rm  # to delete the database and web server containers
+mvn verify -Psystem-test -pl gws-core
 ```
 
 What follows is the old manual method.  Which will no longer work as the application structure has changed - `geodesy-web-services` is now a parent project to sub-projects that includes the `geodesy-domain-model` (called `gws-core`) and what was the web services called `geodesy-web-services` is now `gws-webapp`.
@@ -19,7 +20,7 @@ To run the below:
 cd geodesy-web-services
 ```
 
-And postfix the `mvn` commands with `-lp gws-core`
+And postfix the `mvn` commands with `-pl gws-core`
 ----
 # TLDR; Next time after all the below 
 * You've followed the below and setup your tomcat instance.  Now you just want to start it all
