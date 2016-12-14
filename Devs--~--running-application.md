@@ -16,6 +16,7 @@ To run the below:
 ```
 cd geodesy-web-services
 ```
+
 And postfix the `mvn` commands with `-lp gws-core`
 ----
 # TLDR; Next time after all the below 
