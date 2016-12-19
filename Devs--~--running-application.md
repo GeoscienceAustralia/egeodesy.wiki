@@ -10,7 +10,11 @@ mvn package
 docker-compose up  #to start the database and web server
 ctrl-c             # to shutdown
 docker-compose rm  # to delete the database and web server containers
-mvn verify -Psystem-test -pl gws-core
+
+# ----
+# In another shell
+mvn verify -pl gws-system-test     # to populate database with test data
+
 ```
 
 What follows is the old manual method.  Which will no longer work as the application structure has changed - `geodesy-web-services` is now a parent project to sub-projects that includes the `geodesy-domain-model` (called `gws-core`) and what was the web services called `geodesy-web-services` is now `gws-webapp`.
