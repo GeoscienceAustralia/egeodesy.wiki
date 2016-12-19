@@ -13,6 +13,7 @@ docker-compose rm  # to delete the database and web server containers
 
 # ----
 # In another shell
+mvn install -DskipTests            # MAY BE NECESSARY and doesnt take long to run anyway
 mvn verify -pl gws-system-test     # to populate database with test data
 
 ```
