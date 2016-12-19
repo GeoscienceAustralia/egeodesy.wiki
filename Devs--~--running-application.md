@@ -8,13 +8,16 @@ Docker-compose approach introduced in https://github.com/GeoscienceAustralia/Geo
 cd geodesy-web-services
 mvn package
 docker-compose up  #to start the database and web server
-ctrl-c             # to shutdown
-docker-compose rm  # to delete the database and web server containers
 
 # ----
 # In another shell
 mvn install -DskipTests            # MAY BE NECESSARY and doesnt take long to run anyway
 mvn verify -pl gws-system-test     # to populate database with test data
+
+# ----
+# Other commands
+ctrl-c             # to shutdown docker
+docker-compose rm  # to delete the database and web server containers
 
 ```
 
