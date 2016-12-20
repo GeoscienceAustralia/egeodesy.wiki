@@ -15,12 +15,20 @@ SUMMARY:
 
 WTF, there are 35 tests.
 
-Worse still, as far as Karma is concerned, the included test runs and passes.  So our build system doesn't see that there is anything wrong.
+Worse still, as far as Karma is concerned, the included test runs and passes.  So our build system doesn't see that there is anything wrong and we continue our work none the wiser.
 
 Here are the possible changes required:
 
 # Runtime configuration
-This is not about the tests though if the web server isn't starting then this is likely to be where a change is required - in the `tools/config/project.config.ts`.  This seems to be needed when there is a Javascript library without a typing library (ala `typings.json`).
+This is not about the tests though if the web server isn't starting then this is likely to be where a change is required.
+
+Add something like the following to `tools/config/project.config.ts`.  
+
+```
+      {src: 'jsonix/jsonix.js', inject: 'libs'},
+```
+
+This seems to be needed when there is a Javascript library without a typing library (ala `typings.json`) - notice that despite all the dependencies we have there isn't much in this file.
 
 # Testing dependency
 Add an inclusion for the `*js` to `/karma.conf.js`.  Eg.
@@ -48,3 +56,5 @@ Now when the mapping / substitution is done the path becomes:
 ```
 /base/node_modules/raf/index.js
 ```
+
+Which if you inspect the `node_modules/raf` directory you will notice is correct.
