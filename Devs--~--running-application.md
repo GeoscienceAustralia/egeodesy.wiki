@@ -6,6 +6,7 @@ Docker-compose approach introduced in https://github.com/GeoscienceAustralia/Geo
 
 ```
 cd geodesy-web-services
+nix-shell
 mvn package
 docker-compose up  #to start the database and web server
 
