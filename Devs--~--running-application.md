@@ -29,7 +29,7 @@ To run the below:
 cd geodesy-web-services
 ```
 
-And postfix the `mvn` commands with `-pl gws-core`
+And suffix the `mvn` commands with `-pl gws-core`
 ----
 # TLDR; Next time after all the below 
 * You've followed the below and setup your tomcat instance.  Now you just want to start it all
