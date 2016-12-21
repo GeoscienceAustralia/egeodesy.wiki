@@ -8,7 +8,8 @@ Docker-compose approach introduced in https://github.com/GeoscienceAustralia/Geo
 cd geodesy-web-services
 nix-shell
 mvn package
-docker-compose up  #to start the database and web server
+docker-compose up [-d] #to start the database and web server
+# The optional -d argument starts the docker images in detached mode
 
 # ----
 # In another shell
@@ -17,7 +18,10 @@ mvn verify -pl gws-system-test     # to populate database with test data
 
 # ----
 # Other commands
-ctrl-c             # to shutdown docker
+ctrl-c             # to shutdown docker - only necessary when NO -d arg is used
+docker-compose down # To bring down the composed containers - use with -d arg.  Controlling
+                    # the containers in this way allows the database to be preserved (including between
+                    # server reboots).
 docker-compose rm  # to delete the database and web server containers
 
 ```
