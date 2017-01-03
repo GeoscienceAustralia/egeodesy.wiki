@@ -9,17 +9,19 @@ cd geodesy-web-services
 nix-shell
 mvn package
 docker-compose up [-d] #to start the database and web server
-# The optional -d argument starts the docker images in detached mode
+# The optional -d argument starts the docker images in detached mode.  The data populated into the database will persist
+# if you stop it with `docker-compose stop`.
 
 # ----
-# In another shell
+# In another shell - run this the first time to populate the database
+# 
 mvn install -DskipTests            # MAY BE NECESSARY and doesnt take long to run anyway
 mvn verify -pl gws-system-test     # to populate database with test data
 
 # ----
 # Other commands
-ctrl-c             # to shutdown docker - only necessary when NO -d arg is used
-docker-compose down # To bring down the composed containers - use with -d arg.  Controlling
+ctrl-c              # to shutdown docker - only necessary when NO -d arg is used
+docker-compose stop # To stop the composed containers - use with -d arg.  Controlling
                     # the containers in this way allows the database to be preserved (including between
                     # server reboots).
 docker-compose rm  # to delete the database and web server containers
