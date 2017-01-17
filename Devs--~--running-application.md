@@ -13,13 +13,13 @@ docker-compose up [-d] #to start the database and web server
 # if you stop it with `docker-compose stop`.
 
 # ----
-# In another shell - run this the first time to populate the database
+# In another shell - run this the *first time (only)* to populate the database
 # 
 mvn install -DskipTests            # MAY BE NECESSARY and doesnt take long to run anyway
 mvn verify -pl gws-system-test     # to populate database with test data
 
 # ----
-# o redeploy geodesy-web-services.war:
+# To redeploy geodesy-web-services.war:
 mvn package -DskipTests && docker-compose build web && docker-compose up -d web
 
 # ----
