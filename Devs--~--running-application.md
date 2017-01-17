@@ -19,6 +19,10 @@ mvn install -DskipTests            # MAY BE NECESSARY and doesnt take long to ru
 mvn verify -pl gws-system-test     # to populate database with test data
 
 # ----
+# o redeploy geodesy-web-services.war:
+mvn package -DskipTests && docker-compose build web && docker-compose up -d web
+
+# ----
 # Other commands
 ctrl-c              # to shutdown docker - only necessary when NO -d arg is used
 docker-compose stop # To stop the composed containers - use with -d arg.  Controlling
