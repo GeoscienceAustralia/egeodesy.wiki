@@ -28,3 +28,7 @@ credstash -r ap-southeast-2 get AdevGeodesyOpenAmAdminPassword
 ```
 
 The key was found in `geodesy-web-services-aws/deploy-infra_openam.sh`.
+
+# Stacks
+
+The stacks can be viewed under `CloudFormation`.
