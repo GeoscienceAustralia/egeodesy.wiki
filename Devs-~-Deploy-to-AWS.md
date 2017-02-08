@@ -7,6 +7,7 @@
 # Deploy Geodesy && Geoserver to AWS
 
 1. `./deploy-infra.sh create dev`
+2. Wait for it to complete - see AWS CloudFormation - https://ap-southeast-2.console.aws.amazon.com/cloudformation/home?region=ap-southeast-2#/stacks?filter=active
 2. Change health test in AWS ????
 3. `./codedeploy-WebServices/depoly.sh dev`
 4. `./codedeploy-GeoServer/depoly.sh dev`
@@ -28,7 +29,3 @@ credstash -r ap-southeast-2 get AdevGeodesyOpenAmAdminPassword
 ```
 
 The key was found in `geodesy-web-services-aws/deploy-infra_openam.sh`.
-
-# Stacks
-
-The stacks can be viewed under `CloudFormation`.
