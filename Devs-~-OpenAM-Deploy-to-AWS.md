@@ -9,3 +9,14 @@
 
 The last step uses the configurations in `s3://geodesy-openam/exports/adevgeodesy-openam.geodesy.ga.gov.au/`
 
+# AmAdmin password
+
+From your terminal run this AWS command:
+
+```
+credstash -r ap-southeast-2 get AdevGeodesyOpenAmAdminPassword
+```
+
+The key was found in `geodesy-web-services-aws/deploy-infra_openam.sh`.
+
+
