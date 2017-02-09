@@ -35,6 +35,23 @@ credstash -r ap-southeast-2 get AdevGeodesyOpenAmAdminPassword
 
 The key was found in `geodesy-web-services-aws/deploy-infra_openam.sh`.
 
+## Export AWS OpenAM configuration
+
+**BE AWARE THAT THE EXISTING SCRIPTS IN `s3://` will be deleted and replace**
+
+```
+ssh -A ec2-user@adevgeodesy-jump.geodesy.ga.gov.au
+ssh 10.0.102.234  # privateIP as found at `ec2 > AdevGeodesy-OpenAMAsg`
+
+cd /opt/codedeploy-agent/deployment-root/<some long dir name with hex chars>/<some short random char dir>/deployment-archive/deploy-code/scripts
+
+# Currently its
+cd /opt/codedeploy-agent/deployment-root/7c05e6f9-f361-4237-8d2d-24ef765a4a13/d-0JT6WXJ8K/deployment-archive/deploy-code/scripts
+
+export OPENAM_SERVER_FQDN=adevgeodesy-openam.geodesy.ga.gov.au
+
+```
+
 # Domain Names (for URLS)
 
 1. AWS > Route53 > Hosted Zones > `geodesy.ga.gov.au.`
