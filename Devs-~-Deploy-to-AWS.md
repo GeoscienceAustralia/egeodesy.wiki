@@ -1,8 +1,17 @@
 # Preparation
 
-1. `cd geodesy-web-services-aws`
-2. `nix-shell`
-3. install python3 and pip if lacking - `python` and nix will tell you if needed.  Then `pip` if so.
+Only necessary the first time to configure your environment
+
+```
+# On your local box
+cd geodesy-web-services-aws`
+nix-shell
+python   # to test if installed.  If not follow the nix instructions to install the latest
+pip      # to test if installed.  If not follow the nix instructions to install the latest
+cd amazonia
+make
+make install
+```
 
 # Deploy Geodesy && Geoserver to AWS
 
