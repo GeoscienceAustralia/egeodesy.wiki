@@ -42,7 +42,6 @@ Do this after you've made configuration changes and want to persist them for whe
 **BE AWARE THAT THE EXISTING SCRIPTS IN `s3://geodesy-openam/exports/adevgeodesy-openam.geodesy.ga.gov.au` will be deleted and replace**
 
 ```
-# Have to get the passwod
 ssh -A ec2-user@adevgeodesy-jump.geodesy.ga.gov.au
 ssh 10.0.102.234  # privateIP as found at `ec2 > AdevGeodesy-OpenAMAsg`
 
@@ -56,6 +55,7 @@ sudo su
 export OPENAM_SERVER_FQDN=adevgeodesy-openam.geodesy.ga.gov.au
 export OPENAM_DS_DIRMGRPASSWD=$(/usr/local/bin/credstash -r ap-southeast-2 get AdevGeodesyOpenAmDsDirMgrPassword)
 
+chmod +x export_openam.sh
 ./export_openam.sh
 
 # Configuration files should be saved to `s3://geodesy-openam/exports/adevgeodesy-openam.geodesy.ga.gov.au`
