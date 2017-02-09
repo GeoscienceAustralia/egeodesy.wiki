@@ -13,6 +13,16 @@ make
 make install
 ```
 
+# Preparation if a redeploy 
+
+That is, if it already exists it needs to be deleted first
+
+1. In AWS go to CloudFormation
+2. Find the stack:
+  1. `DevGeodesy` currently holds Geodesy Web Services and Geoserver
+  2. `ADevGeodesy` currently holds OpenAM
+3. Tick it and click `delete` from the Action menu
+
 # Deploy Geodesy && Geoserver to AWS
 
 1. `./deploy-infra.sh create dev`
