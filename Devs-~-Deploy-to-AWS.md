@@ -47,6 +47,7 @@ The key was found in `geodesy-web-services-aws/deploy-infra_openam.sh`.
   * http://devgeodesy-geoserver.geodesy.ga.gov.au - Geoserver server (:8080 I think)
   * http://devgeodesy-webservices.geodesy.ga.gov.au - Geodesy RESTful services
   * `devgeodesy-jump.geodesy.ga.gov.a`u - ssh for Geodesy RESTful services and Geoserver
+  * http://dev.gnss-site-manager.geodesy.ga.gov.au - the Client (running on S3)
 
 # ssh
 
