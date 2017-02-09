@@ -80,6 +80,6 @@ export OPENAM_DS_DIRMGRPASSWD=$(/usr/local/bin/credstash -r ap-southeast-2 get A
 
 1. Obtain the private key from team lead (who may modify it slightly in-case it is intercepted in transit)
 2. Save as `~/.ssh/geodesy_id_rsa`
-3. Find the URL from Route 53 (see above)
+3. Find the URL from Route 53 (see above) - `devgeodesy-jump.geodesy.ga.gov.au` is being used below
 4. `ssh-add ~/.ssh/geodesy_id_rsa`
 5. `ssh -A ec2-user@devgeodesy-jump.geodesy.ga.gov.au`  # The -A passes the key through the jumpbox to the actual server that sits behind it so the ssh public / private mechanism works as-per normal
