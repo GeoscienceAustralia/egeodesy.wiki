@@ -39,7 +39,7 @@ The key was found in `geodesy-web-services-aws/deploy-infra_openam.sh`.
 
 Do this after you've made configuration changes and want to persist them for when it is next deployed.
 
-**BE AWARE THAT THE EXISTING SCRIPTS IN `s3:///geodesy-openam/exports/adevgeodesy-openam.geodesy.ga.gov.au` will be deleted and replace**
+**BE AWARE THAT THE EXISTING SCRIPTS IN `s3://geodesy-openam/exports/adevgeodesy-openam.geodesy.ga.gov.au` will be deleted and replace**
 
 ```
 # Have to get the passwod
@@ -58,8 +58,16 @@ export OPENAM_DS_DIRMGRPASSWD=$(/usr/local/bin/credstash -r ap-southeast-2 get A
 
 ./export_openam.sh
 
-# Configuration files should be saved to `s3:///geodesy-openam/exports/adevgeodesy-openam.geodesy.ga.gov.au`
+# Configuration files should be saved to `s3://geodesy-openam/exports/adevgeodesy-openam.geodesy.ga.gov.au`
 
+```
+
+## Copy locally
+
+Using:
+
+```
+aws --profile geodesy s3 cp --recursive s3://geodesy-openam/exports/adevgeodesy-openam.geodesy.ga.gov.au .
 ```
 
 # Domain Names (for URLS)
