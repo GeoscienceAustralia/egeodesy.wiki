@@ -37,7 +37,9 @@ The key was found in `geodesy-web-services-aws/deploy-infra_openam.sh`.
 
 ## Export AWS OpenAM configuration
 
-**BE AWARE THAT THE EXISTING SCRIPTS IN `s3://` will be deleted and replace**
+Do this after you've made configuration changes and want to persist them for when it is next deployed.
+
+**BE AWARE THAT THE EXISTING SCRIPTS IN `s3:///geodesy-openam/exports/adevgeodesy-openam.geodesy.ga.gov.au` will be deleted and replace**
 
 ```
 ssh -A ec2-user@adevgeodesy-jump.geodesy.ga.gov.au
@@ -49,6 +51,9 @@ cd /opt/codedeploy-agent/deployment-root/<some long dir name with hex chars>/<so
 cd /opt/codedeploy-agent/deployment-root/7c05e6f9-f361-4237-8d2d-24ef765a4a13/d-0JT6WXJ8K/deployment-archive/deploy-code/scripts
 
 export OPENAM_SERVER_FQDN=adevgeodesy-openam.geodesy.ga.gov.au
+./export_openam.sh
+
+# Configuration files should be saved to `s3:///geodesy-openam/exports/adevgeodesy-openam.geodesy.ga.gov.au`
 
 ```
 
