@@ -8,7 +8,7 @@
 
 1. `./deploy-infra.sh create dev`
 2. Wait for it to complete - see AWS CloudFormation - https://ap-southeast-2.console.aws.amazon.com/cloudformation/home?region=ap-southeast-2#/stacks?filter=active
-2. Change health test - Required because the ELB Health Check will fail until the `codedeploy` has been run, but the 
+2. Change health test - Required because the ELB Health Check will fail until the `codedeploy` has been run, but because the health check fails, Tomcat will be going up and down and the `codedeploy` will fail to complete.  Classic catch-22.
   1. Go to AWS Auto Scaling Groups - https://ap-southeast-2.console.aws.amazon.com/ec2/autoscaling/home?region=ap-southeast-2#AutoScalingGroups:view=details
   2. Select `DevGeodes-WebServi...`
   3. `Details` tab > `Edit`
@@ -34,3 +34,24 @@ credstash -r ap-southeast-2 get AdevGeodesyOpenAmAdminPassword
 ```
 
 The key was found in `geodesy-web-services-aws/deploy-infra_openam.sh`.
+
+# Domain Names (for URLS)
+
+1. AWS > Route53 > Hosted Zones > `geodesy.ga.gov.au.`
+2. Filter by 'dev' for example
+3. Any ALIAS is valid (either key or value) but will only work if the service is up
+  1. The DNS with `jump` in their names is what we can ssh to (see below)
+4. Currently they are:
+  * http://adevgeodesy-openam.geodesy.ga.gov.au - OpenAM server (http://adevgeodesy-openam.geodesy.ga.gov.au/openam)
+  * `adevgeodesy-jump.geodesy.ga.gov.au` - OpenAM server ssh 
+  * http://devgeodesy-geoserver.geodesy.ga.gov.au - Geoserver server (:8080 I think)
+  * http://devgeodesy-webservices.geodesy.ga.gov.au - Geodesy RESTful services
+  * `devgeodesy-jump.geodesy.ga.gov.a`u - ssh for Geodesy RESTful services and Geoserver
+
+# ssh
+
+1. Obtain the private key from team lead (who may modify it slightly in-case it is intercepted in transit)
+2. Save as `~/.ssh/geodesy_id_rsa`
+3. Find the URL from Route 53 (see above)
+4. `ssh-add ~/.ssh/geodesy_id_rsa`
+5. `ssh -A ec2-user@devgeodesy-jump.geodesy.ga.gov.au`  # The -A passes the key through the jumpbox to the actual server that sits behind it so the ssh public / private mechanism works as-per normal
