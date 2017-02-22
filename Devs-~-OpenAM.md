@@ -6,17 +6,31 @@ See [Devs ~ Deploy to AWS.](Devs ~ Deploy to AWS.)
 
 ## Docker deployment of OpenAM
 
-The `ssoadm` tool referred to is `/opt/openam/tools/admin/openam/bin/ssoadm`.
-
 ### Export
 
+An export script has already been written that automates this.  The trick may be to make sure the default password is still being used for user `amadmin`.  If not change it back.  The file is `image:/env-openam.sh`
 ```
-./ssoadm export-svc-cfg -u amadmin -f /tmp/pw -e 12345 -o /tmp/config.out
-```
+# Display the docker image names
+host: docker ps # including geodesywebservices_open-am_1
 
-* `-e <secret key>` seems just to be necessary to be the same between export and import
-* The amadmin password should be saved to a file `/tmp/pw`.  
-* The exported config will be found in `/tmp/config.out`.
+# Move to a temp directory where later will copy the config files to
+mkdir /tmp/openam_config && cd /tmp/openam_config
+
+# Get a shell on the docker image
+host: docker exec -it geodesywebservices_open-am_1 bash  # Or '/bin/bash'
+image: grep -i PW /env-openam.sh  # to get the password if you need to change in openam
+
+# Now run the export
+cd /tmp/openam
+./export-configuration.sh
+
+# this will export all relevant files to `/tmp/openam/config`:
+
+# Now one needs to get those files out of the image and back on the host.  The following files are likely the only
+# ones that have been changed and the changes are needed.
+docker cp geodesywebservices_open-am_1:/tmp/openam/config/embedded-directory-data.ldif .
+docker cp geodesywebservices_open-am_1:/tmp/openam/config/service-cfg.xml .
+```
 
 ### Import
 
