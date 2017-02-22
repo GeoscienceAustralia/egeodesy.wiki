@@ -1,4 +1,11 @@
-# How to add a .js external dependency
+# Files involved when adding a dependency
+1. `karma.conf.js` - TESTING: import all dependency files (blanket approach)
+2. `src/client/app/system.config.ts`, `tools/config/seed.config.ts` - import all dependency files (blanket approach) 
+3. `tools/config/seed.config.ts` - PRODUCTION: mapping for name to file - at `SYSTEM_CONFIG_DEV` definition (for framework core dependendencies)
+2. `tools/config/project.config.ts` - PRODUCTION: mapping for name to file (for APP dependendencies)
+3. `test-config.js` - mapping for name to file
+
+# How to add a .js external dependency to typescript App
 
 This is based on the Jsonix work we did.
 
