@@ -31,6 +31,7 @@ cd /tmp/openam
 
 # Now one needs to get those files out of the image and back on the host.  The following files are likely the only
 # ones that have been changed and the changes are needed.
+# host:
 docker cp geodesywebservices_open-am_1:/tmp/openam/config/embedded-directory-data.ldif .
 docker cp geodesywebservices_open-am_1:/tmp/openam/config/service-cfg.xml .
 ```
