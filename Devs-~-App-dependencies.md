@@ -1,9 +1,11 @@
 # Files involved when adding a dependency
-1. `karma.conf.js` - TESTING: import all dependency files (blanket approach)
-2. `src/client/app/system.config.ts`, `tools/config/seed.config.ts` - import all dependency files (blanket approach) 
-3. `tools/config/seed.config.ts` - PRODUCTION: mapping for name to file - at `SYSTEM_CONFIG_DEV` definition (for framework core dependendencies)
-2. `tools/config/project.config.ts` - PRODUCTION: mapping for name to file (for APP dependendencies)
-3. `test-config.js` - mapping for name to file
+1. `src/client/app/system.config.ts`, `tools/config/seed.config.ts` - PRODUCTION: import all dependency files (blanket approach) 
+2. `tools/config/seed.config.ts` - PRODUCTION: mapping for name to file - at `SYSTEM_CONFIG_DEV` definition (for framework core dependendencies)
+3. `tools/config/project.config.ts` - PRODUCTION: mapping for name to file (for APP dependencies)
+4. `karma.conf.js` - TESTING: import all dependency files (blanket approach)
+5. `test-config.js` - TESTING: mapping for name to file
+
+For every dependency added for dev / production, it needs to also be added for testing (ie. Karma)
 
 # How to add a .js external dependency to typescript App
 
