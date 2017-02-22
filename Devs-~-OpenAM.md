@@ -40,6 +40,10 @@ Update the config files in `geodesy-web-services/gws-open-am/config` as needed.
 
 ### Import
 
+Nothing should be required to be done as the docker deploy will use the `config/*` files.  If the docker image is already running you will need to recreate it:
+
 ```
-./ssoadm import-svc-cfg -u amadmin -f /tmp/pw -e 12345 -X /tmp/config.in
+# host:
+docker-compose up --build -d open-am
 ```
+
