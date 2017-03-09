@@ -18,6 +18,8 @@ docker-compose up [-d] #to start the database and web server
 mvn install -DskipTests            # MAY BE NECESSARY and doesnt take long to run anyway
 mvn verify -pl gws-system-test     # to populate database with test data
 
+# If the tests fail and you just need the database populated, run
+mvn verify -pl gws-system-test -Dtest=UploadSiteLogsSystemTest
 # ----
 # To redeploy geodesy-web-services.war:
 mvn package -DskipTests && docker-compose build web && docker-compose up -d web
