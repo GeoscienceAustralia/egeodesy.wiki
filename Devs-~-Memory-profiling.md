@@ -21,6 +21,8 @@ I've drilled down on this (see HeapAllocationTimeline Drill down.png 1 to 3) and
 
 I extended the investigation by looking at the Memory timeline (https://developers.google.com/web/tools/chrome-devtools/memory-problems/#visualize_memory_leaks_with_timeline_recordings)
 
+![Memory Allocation Timeline](https://raw.githubusercontent.com/GeoscienceAustralia/egeodesy/master/assets/gnssMemoryProfiling/MemoryAllocationTimeline.png)
+
 These graphs show 5 successive searches at (seconds) 10, 30, 50, 70 and 90 with a SiteSearch at 110 and a manual garbage collection at 120.
 
 Look at the HEAP graph (top-right) or bottom.  It shows the heap allocation rise and fall and the final garbage collection brings the state back to something very similar to how the interaction started.
