@@ -30,7 +30,7 @@ From https://gaautobots.atlassian.net/browse/GEOD-499.
     * the field previously changed before has the changed value
 
 # Single Item Group (0 to 1 exists)
-* Site Owner is the only instance
+* Site Owner and Site Data Source are the only instances of a single item group
 
 ## Create
 1. Log in as user that has edit rights to 'ADE1'
@@ -100,3 +100,52 @@ From https://gaautobots.atlassian.net/browse/GEOD-499.
 1. **Expected:** 
     * The Site Metadata Custodian exists (may be blank)
     * There is no 'delete' button
+
+# Multi-Item Group (0, 1 or more exists)
+* Almost everything is a multi-item group:
+    * Site Contacts
+    * Site Data Centers
+    * GNSS Receivers
+    * GNSS Antennas
+    * ... and everything else
+
+## Create first item
+1. Log in as user that has edit rights to 'ADE1'
+1. **Assumptions**: 
+    * We will work with GNSS Antennas
+    * No GNSS Antennas EXIST.  If there are any, delete them (perform test "Multi-Item Group > Delete")
+1. **Initial State** - 
+    * The Group Header Bar contains the words "Group Antennas" (and no others)
+    * The Group Header Bar is blue to indicate it is pristine
+    * The Group Header Bar contains a button titled "New Antenna"
+    * The Group box contains the text "No information available for GNSS Antenna"
+1. Click 'New Site Antenna'
+1. **Expect**: 
+    * The Group Header Bar is red to indicate it is invalid
+    * The Item Header Bar has appeared (is new)
+    * The Item Header Bar is red/yellow to indicate it is invalid
+    * The 'Antenna Reference Point' field  (and maybe others) has a red ring
+    * Below the 'Antenna Reference Point' field is the words "Field Required" in red
+    * The 'Date Installed' field is populated with the current date and time
+    * The 'Date Installed' field is green indicating it is dirty
+    * **(1)** There is a 'Cancel' button (see **Single Item Group > Create and Cancel first item**)
+1. Type a name into the 'Individual Name' field 
+1. **Expect**: 
+    * The Group Header Bar is green to indicate it is dirty
+    * The parent Site Information Bar is green
+    * The 'Individual Name' field is green
+    * The words "Field Required" have disappeared
+    * The 'Cancel' button still exists
+1. Click the 'Save' link
+1. Click the 'YES' button in the save confirmation modal dialog
+1. **Expect**: 
+    * The Group Header Bar is blue to indicate it is pristine and valid
+    * The parent Site Information Bar is blue
+    * The 'Individual Name' field is white / clear
+    * A 'Delete' button exists
+
+
+## Create and Cancel first item
+## Create and Cancel one of multiple items
+## Delete first item
+## Delete one of multiple items
