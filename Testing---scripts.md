@@ -2,6 +2,33 @@ Write test cases that we can work through manually at first and then (eventually
 
 From https://gaautobots.atlassian.net/browse/GEOD-499.
 
+# Login / User rights
+
+## Not logged in
+1. Log out if in already
+1. Open a site
+1. **Expected:**
+    * The form is populated
+    * All headers are either blue indicating everything is pristine or red indicating there are invalid items contained. 
+ But none is green indicating something is dirty.
+    * All fields and buttons are disabled
+    * Save and revert are disabled
+    * There is a 'login' link
+
+## Logged in as user that has edit rights to site 'A'
+1. Log in as user that has edit rights to 'ADE1'
+1. **Expected:**
+    * Every field is enabled and can be edited
+    * 'save' and 'revert' are disabled
+    * There is a 'logout' link
+1. Modify a field
+1. **Expected:**
+    * 'save' and 'revert' are enabled
+1. Save the form
+1. Reload 'ADE1'
+1. **Expected:**
+    * the field previously changed before has the changed value
+
 # Single Item Group (0 to 1 exists)
 * Site Owner is the only instance
 
