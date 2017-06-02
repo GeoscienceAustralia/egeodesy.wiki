@@ -2,14 +2,15 @@ Write test cases that we can work through manually at first and then (eventually
 
 From https://gaautobots.atlassian.net/browse/GEOD-499.
 
-# Single Item Group (0 to 1 exists) - Site Owner is the only instance
+# Single Item Group (0 to 1 exists)
+* Site Owner is the only instance
 
 ## Create
 1. Log in as user that has edit rights to 'ADE1'
 1. **Assumption**: A Site Owner DOES NOT EXIST.  If one already exists delete it (perform test "Single Item group > Delete")
 1. **Initial State** - 
-    * The Group Header Bar with words "Site Owner" returns to blue to indicate it is pristine
-    * The Group Header Bar only contains the words "Site Owner" - the text "(marked to delete)" on the bar OR underneath it has disappeared
+    * The Group Header Bar with words "Site Owner" is blue to indicate it is pristine
+    * The Group Header Bar only contains the words "Site Owner"
     * The Group Header Bar contains a button titled "New Site Owner"
     * The Group box contains the text "No information available for Site Owner"
 1. Click 'New Site Owner'
@@ -63,3 +64,12 @@ From https://gaautobots.atlassian.net/browse/GEOD-499.
 ## Create and Delete in same session
 1. Follow **Single Item Group > Create** to the end
 1. Follow **Single Item Group > Delete** to the end
+
+# Single Item Group (1 must exist)
+* Site Metadata Custodian is the only instance
+
+## Default and only state
+1. Log in as user that has edit rights to 'ADE1'
+1. **Expected:** 
+    * The Site Metadata Custodian exists (may be blank)
+    * There is no 'delete' button
