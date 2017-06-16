@@ -18,7 +18,7 @@ This allows you to be able to run the commands to see what is going on.
 cd gnss-site-manager
 docker-compose run e2e-tests
 npm run webdriver-start &    // This starts Selenium to run the tests on the browser
-npm run serve.e2e            // This builds and starts the web app to be tested
+npm run serve.e2e &          // This builds and starts the web app to be tested
 npm run e2e                  // This runs the tests that use Selenium to interact with the browser
 // OR
 ```
