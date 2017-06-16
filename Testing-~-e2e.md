@@ -24,6 +24,12 @@ npm run e2e
 
 The last two steps may be achieved with `npm run e2e.ci` (but we are still testing).
 
+# Building
+```
+cd gnss-site-manager
+docker-compose build e2e-tests
+```
+
 # Problems starting tests on dev machines
 
 We found we had to perform these steps to be able to run e2e on our dev boxes:
