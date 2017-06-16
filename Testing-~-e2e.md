@@ -21,6 +21,11 @@ npm run webdriver-start &    // This starts Selenium to run the tests on the bro
 npm run serve.e2e            // This builds and starts the web app to be tested
 npm run e2e                  // This runs the tests that use Selenium to interact with the browser
 // OR
+```
+
+Another nice piece of functionality is the `element explorer`, which is started with the below and is explained in https://www.youtube.com/watch?v=ZLO6bDaRip4.  *TLDR* - you can interact with ANY page using protractor.  Neat.  Could be used to work out expressions for when writing tests.
+
+```
 npm run e2e.live             // To watch for changes and run the tests again
 ```
 
