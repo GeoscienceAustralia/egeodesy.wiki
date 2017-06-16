@@ -1,6 +1,21 @@
 # e2e process
+
+## Under docker
+
+### Automatically run
+
 ```
 cd gnss-site-manager
+docker-compose run e2e-tests
+```
+
+### Manually run
+
+This allows you to be able to run the commands to see what is going on.
+
+```
+cd gnss-site-manager
+docker-compose run e2e-tests
 npm run webdriver-start &
 npm run serve.e2e
 npm run e2e
