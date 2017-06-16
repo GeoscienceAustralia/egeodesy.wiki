@@ -16,6 +16,7 @@ This allows you to be able to run the commands to see what is going on.  *It is 
 
 ```
 cd gnss-site-manager
+docker-compose build e2e-tests // if something has changed, to rebuild the docker image
 docker-compose run e2e-tests bash
 cd gnss-site-manager
 npm run webdriver-start &    // This starts Selenium to run the tests on the browser
