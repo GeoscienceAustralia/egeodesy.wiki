@@ -6,8 +6,9 @@
 
 ```
 cd gnss-site-manager
-docker-compose run e2e-tests
+docker-compose up e2e-tests [-d]
 ```
+The `-d` is optional.  If not present you can see the steps that are performed.  `-d` means to put into background.
 
 ### Manually run
 
