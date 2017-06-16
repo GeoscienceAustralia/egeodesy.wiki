@@ -12,7 +12,7 @@ The `-d` is optional.  If not present you can see the steps that are performed. 
 
 ### Manually run
 
-This allows you to be able to run the commands to see what is going on.
+This allows you to be able to run the commands to see what is going on.  *It is also necessary for development to be able to make edits and easily and quickly run tests again*.
 
 ```
 cd gnss-site-manager
