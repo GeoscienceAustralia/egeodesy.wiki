@@ -19,6 +19,7 @@ cd gnss-site-manager
 // Docker is now optional
 // docker-compose build e2e-tests // if something has changed, to rebuild the docker image
 // docker-compose run e2e-tests bash
+nix-shell
 npm run webdriver-start &    // This starts Selenium to run the tests on the browser
 npm run serve.e2e &          // This builds and starts the web app to be tested
 npm run e2e                  // This runs the tests that use Selenium to interact with the browser
